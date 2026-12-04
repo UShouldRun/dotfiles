@@ -185,3 +185,8 @@ _prompt() {
 }
 
 PROMPT_COMMAND="_prompt${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+
+# z / zi: zoxide if installed (set up above), else the small bash version
+if ! command -v zoxide >/dev/null 2>&1 && [ -f "${BASH_SOURCE[0]%/*}/z.sh" ]; then
+  . "${BASH_SOURCE[0]%/*}/z.sh"
+fi
