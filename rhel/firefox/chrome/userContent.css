@@ -1,0 +1,14 @@
+/* userContent.css: my wallpaper on the new tab page. Works on any Firefox
+ * version, no upload needed. Needs, in user.js:
+ *   toolkit.legacyUserProfileCustomizations.stylesheets = true
+ * The image path is relative to this file (the profile's chrome/ folder). */
+@-moz-document url("about:newtab"), url("about:home") {
+  body {
+    background: #000 url("wallpaper.png") center / cover no-repeat fixed !important;
+  }
+  /* let the wallpaper show through the page's own background */
+  .outer-wrapper,
+  .outer-wrapper.newtab-experience {
+    background: transparent !important;
+  }
+}

@@ -81,9 +81,13 @@ Undo a key with `gsettings reset <schema> <key>`.
 
 `firefox/user.js`: vertical tabs (collapsed, expand on hover), dark theme,
 bookmarks bar, new-tab page without news/sponsored, speed and no telemetry.
-Needs Firefox 136+ (`about:support`).
+`firefox/chrome/`: the new-tab wallpaper (`userContent.css` + `wallpaper.png`).
+Vertical tabs need Firefox 136+ (`about:support`).
 
 1. In Firefox open `about:profiles`, note the profile's **Root Directory**, then quit Firefox.
-2. `ln -s ~/dotfiles/rhel/firefox/user.js <Root Directory>/user.js`
-3. Start Firefox. Wallpaper, once: new tab, pencil (Customize) at bottom right,
-   Wallpapers, upload `~/dotfiles/rhel/firefox/wallpaper.png`.
+2. Link both into it (if the profile already has a `chrome` folder, link the two files inside it instead):
+   ```sh
+   ln -s ~/dotfiles/rhel/firefox/user.js <Root Directory>/user.js
+   ln -s ~/dotfiles/rhel/firefox/chrome  <Root Directory>/chrome
+   ```
+3. Start Firefox and open a new tab.

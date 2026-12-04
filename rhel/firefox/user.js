@@ -3,7 +3,7 @@
 // Goes in the Firefox profile folder (about:profiles -> Root Directory),
 // with Firefox closed. Applied at every start: change a setting for good
 // by editing it here; a change made only in Firefox's UI is undone.
-// Needs Firefox 136+ for vertical tabs and the custom new-tab wallpaper
+// Needs Firefox 136+ for vertical tabs; the wallpaper works on any version
 // (check in about:support). Prefs locked by company policy just don't apply.
 
 // ---------------- Look & layout (Zen -> Firefox) ----------------------------
@@ -21,8 +21,9 @@ user_pref("layout.css.prefers-color-scheme.content-override", 0);
 user_pref("browser.toolbars.bookmarks.visibility", "always");
 // confirm before closing a window with several tabs
 user_pref("browser.tabs.warnOnClose", true);
-// new-tab page: wallpaper (upload wallpaper.png once, see README),
-// 2 rows of shortcuts, no news/stories/sponsored/weather
+// new-tab page: wallpaper from chrome/userContent.css (this pref lets
+// Firefox read it), 2 rows of shortcuts, no news/stories/sponsored/weather
+user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 user_pref("browser.newtabpage.enabled", true);
 user_pref("browser.newtabpage.activity-stream.feeds.topsites", true);
 user_pref("browser.newtabpage.activity-stream.topSitesRows", 2);
@@ -30,8 +31,6 @@ user_pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
 user_pref("browser.newtabpage.activity-stream.showSponsored", false);
 user_pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
 user_pref("browser.newtabpage.activity-stream.showWeather", false);
-user_pref("browser.newtabpage.activity-stream.newtabWallpapers.enabled", true);
-user_pref("browser.newtabpage.activity-stream.newtabWallpapers.customWallpaper.enabled", true);
 // languages
 user_pref("intl.accept_languages", "pt-pt,pt,en-us,en");
 
