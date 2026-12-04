@@ -92,7 +92,9 @@ fi
 alias ..='cd ..'
 alias ...='cd ../..'
 # --no-group: your name once, not twice
-alias ls='ls -lah --no-group --group-directories-first --color=auto'
+# LC_COLLATE=C: dot-folders before folders, dot-files before files
+# (side effect: capitals sort before lowercase)
+alias ls='LC_COLLATE=C ls -lah --no-group --group-directories-first --color=auto'
 alias bashrc='nvim ~/.bashrc'
 
 # RHEL names it bat (Ubuntu: batcat)
