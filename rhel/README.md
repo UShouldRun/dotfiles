@@ -55,3 +55,24 @@ Prefix is `C-s` (or the default `C-b`).
 | `c` | new window | `H J K L` | resize (repeatable) |
 | `,` | rename window | `f` | zoom pane |
 | `r` | reload config | `Q` | close pane |
+
+## GNOME shortcuts (Ctrl+Alt: Windows, GlazeWM and Citrix leave it alone)
+
+Per-user settings, run once on a new machine:
+
+```sh
+# Ctrl+Alt+Space: search apps; Enter switches to it if open, else launches
+gsettings set org.gnome.shell.keybindings toggle-overview "['<Control><Alt>space']"
+# Ctrl+Alt+1..9: favourite N (focus, or launch if not open)
+for i in 1 2 3 4 5 6 7 8 9; do gsettings set org.gnome.shell.keybindings switch-to-application-$i "['<Control><Alt>$i']"; done
+# window keys, i3-style
+gsettings set org.gnome.desktop.wm.keybindings toggle-maximized "['<Control><Alt>f']"
+gsettings set org.gnome.desktop.wm.keybindings switch-windows "['<Control><Alt>j']"
+gsettings set org.gnome.desktop.wm.keybindings switch-windows-backward "['<Control><Alt>k']"
+gsettings set org.gnome.desktop.wm.keybindings close "['<Control><Alt>q']"
+gsettings set org.gnome.desktop.interface enable-animations false
+```
+
+Favourites order = number order: Activities, right-click an app, Add to
+Favourites. Check with `gsettings get org.gnome.shell favorite-apps`.
+Undo a key with `gsettings reset <schema> <key>`.
