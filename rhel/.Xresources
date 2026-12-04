@@ -1,0 +1,52 @@
+! ~/.Xresources: xterm set up like my Alacritty (Catppuccin Macchiato,
+! JetBrainsMono Nerd Font, block cursor) and able to send Ctrl+1..8 to nvim,
+! which gnome-terminal can't. Load with: xrdb -merge ~/.Xresources
+! Open with: xterm -e tcsh -c "exec tmux new-session -A -s main"
+
+! --- keys: Ctrl+digit and other modified keys reach nvim (through tmux 3.2+)
+XTerm*modifyOtherKeys: 2
+XTerm*formatOtherKeys: 1
+XTerm*metaSendsEscape: true
+XTerm*backarrowKey: false
+XTerm*ttyModes: erase ^?
+! copy/paste like Alacritty: Ctrl+Shift+C / Ctrl+Shift+V
+XTerm*VT100.Translations: #override \n\
+    Ctrl Shift <Key>C: copy-selection(CLIPBOARD) \n\
+    Ctrl Shift <Key>V: insert-selection(CLIPBOARD)
+XTerm*selectToClipboard: true
+
+! --- terminal
+XTerm*termName: xterm-256color
+XTerm*locale: true
+XTerm*saveLines: 10000
+XTerm*scrollBar: false
+XTerm*internalBorder: 10
+XTerm*cursorBlink: false
+
+! --- font: change the size once you see it over Citrix
+XTerm*renderFont: true
+XTerm*faceName: JetBrainsMono Nerd Font
+XTerm*faceSize: 13
+
+! --- colours: Catppuccin Macchiato on black, the same as Alacritty
+XTerm*background: #000000
+XTerm*foreground: #f8f8ff
+XTerm*cursorColor: #f8f8ff
+XTerm*highlightColor: #f4dbd6
+XTerm*highlightTextColor: #24273a
+XTerm*color0:  #494d64
+XTerm*color1:  #ed8796
+XTerm*color2:  #a6da95
+XTerm*color3:  #eed49f
+XTerm*color4:  #8aadf4
+XTerm*color5:  #f5bde6
+XTerm*color6:  #8bd5ca
+XTerm*color7:  #b8c0e0
+XTerm*color8:  #5b6078
+XTerm*color9:  #ed8796
+XTerm*color10: #a6da95
+XTerm*color11: #eed49f
+XTerm*color12: #8aadf4
+XTerm*color13: #f5bde6
+XTerm*color14: #8bd5ca
+XTerm*color15: #a5adcb

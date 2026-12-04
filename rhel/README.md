@@ -9,6 +9,7 @@ window manager (bash + tmux only). Neovim lives in its own repo:
 | `bashrc` | sourced from the machine's `~/.bashrc` (which stays untouched): port of my `~/.zshrc` with PATH, aliases, oh-my-zsh git aliases, zoxide/vivid/bat if present, robbyrussell-style prompt |
 | `.inputrc` | zsh-like completion (case-insensitive, Tab cycles, prefix history search) |
 | `.tmux.conf` | tmux as the window manager: windows = harpoon slots 1-9, panes = tiles, no plugins |
+| `.Xresources` | xterm like my Alacritty (colours, font), and sends Ctrl+1..8 to nvim; `xrdb -merge ~/.Xresources` |
 | `cshrc.append` | optional: appended to the end of `~/.cshrc`, hands interactive csh shells to bash |
 
 ## Setup
@@ -23,10 +24,10 @@ Add this one line at the end of `~/.bashrc` (don't replace the file):
 [ -f ~/dotfiles/rhel/bashrc ] && . ~/dotfiles/rhel/bashrc
 ```
 
-Link the two files that are only mine:
+Link the files that are only mine:
 
 ```sh
-for f in .inputrc .tmux.conf; do
+for f in .inputrc .tmux.conf .Xresources; do
   [ -e ~/$f ] && mv ~/$f ~/$f.bak
   ln -s ~/dotfiles/rhel/$f ~/$f
 done
