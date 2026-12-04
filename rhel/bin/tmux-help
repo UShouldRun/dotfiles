@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# tmux-help: the keys from ~/.tmux.conf, grouped by what they do.
+# In tmux, `prefix /` shows the same list in a popup.
+
+b=$'\e[1m' d=$'\e[2m' g=$'\e[32m' c=$'\e[36m' y=$'\e[33m' r=$'\e[0m'
+
+section() { printf '\n%s%s%s\n' "$b$c" "$1" "$r"; }
+key() { printf '  %s%-22s%s %s\n' "$y" "$1" "$r" "$2"; }
+
+printf '%stmux%s  prefix = %sCtrl+S%s (or Ctrl+B), let go, then the key\n' \
+  "$b$g" "$r" "$y" "$r"
+
+section "HARPOON: windows are slots 1-9"
+key "prefix 1..9"          "jump to slot"
+key "prefix a"             "move this window into slot N (swaps)"
+key "prefix e"             "list windows, pick with j/k + Enter"
+key "prefix c"             "new window (current folder)"
+key "prefix ,"             "rename window"
+key "prefix Ctrl+H / Ctrl+L" "previous / next window (repeatable)"
+key "prefix &"             "close window (asks first)"
+
+section "TILING: panes inside a window"
+key "prefix Enter / v"     "split: new pane on the right"
+key "prefix s"             "split: new pane below"
+key "prefix h j k l"       "focus left / down / up / right"
+key "prefix H J K L"       "resize (repeatable)"
+key "prefix f"             "zoom pane to full window and back"
+key "prefix Q"             "close pane (or type exit)"
+key "prefix Space"         "cycle pane layouts"
+key "prefix !"             "turn pane into its own window"
+
+section "SCROLL & COPY (vi keys)"
+key "prefix ["             "copy mode: scroll and search"
+key "  v / y"              "select / copy (in copy mode)"
+key "  / ?"                "search down / up (in copy mode)"
+key "  q"                  "leave copy mode"
+key "prefix ]"             "paste what you copied"
+key "mouse"                "click focus, drag borders, wheel scroll"
+
+section "SESSIONS"
+key "prefix d"             "detach (keeps running)"
+key "tmux attach -t main"  "reattach"
+key "tmux ls"              "list sessions"
+key "tmux kill-server"     "quit everything"
+
+section "MISC"
+key "prefix r"             "reload ~/.tmux.conf"
+key "prefix /"             "this help in a popup"
+key "prefix ?"             "every key tmux knows (q to quit)"
+printf '\n'

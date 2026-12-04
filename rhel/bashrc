@@ -21,6 +21,8 @@ path_prepend /usr/local/go/bin
 path_prepend "$GOPATH/bin"
 path_prepend "$HOME/.local/go/bin"
 path_prepend "$HOME/.local/bin"
+# this repo's own commands (tmux-help)
+path_prepend "$(cd "${BASH_SOURCE[0]%/*}" && pwd)/bin"
 
 export EDITOR=nvim
 export VISUAL=nvim
