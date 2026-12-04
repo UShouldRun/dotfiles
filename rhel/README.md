@@ -76,3 +76,14 @@ gsettings set org.gnome.desktop.interface enable-animations false
 Favourites order = number order: Activities, right-click an app, Add to
 Favourites. Check with `gsettings get org.gnome.shell favorite-apps`.
 Undo a key with `gsettings reset <schema> <key>`.
+
+## Firefox (my Zen settings, no bookmarks)
+
+`firefox/user.js`: vertical tabs (collapsed, expand on hover), dark theme,
+bookmarks bar, new-tab page without news/sponsored, speed and no telemetry.
+Needs Firefox 136+ (`about:support`).
+
+1. In Firefox open `about:profiles`, note the profile's **Root Directory**, then quit Firefox.
+2. `ln -s ~/dotfiles/rhel/firefox/user.js <Root Directory>/user.js`
+3. Start Firefox. Wallpaper, once: new tab, pencil (Customize) at bottom right,
+   Wallpapers, upload `~/dotfiles/rhel/firefox/wallpaper.png`.
