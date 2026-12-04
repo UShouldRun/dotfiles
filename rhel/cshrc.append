@@ -1,0 +1,16 @@
+
+# --- hand interactive shells over to bash ---------------------------------
+# Append this to the END of ~/.cshrc (don't replace the file: the system's
+# setup above it still runs, so bash inherits that environment). csh stays
+# the login shell; scripts, scp and other non-interactive shells never pass
+# the $?prompt test. BASH_HANDOFF stops a loop if you start csh from bash.
+if ( $?prompt && ! $?BASH_HANDOFF ) then
+    if ( -x /bin/bash ) then
+        setenv BASH_HANDOFF 1
+        if ( $?loginsh ) then
+            exec /bin/bash --login
+        else
+            exec /bin/bash
+        endif
+    endif
+endif
