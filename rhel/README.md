@@ -6,8 +6,7 @@ window manager (bash + tmux only). Neovim lives in its own repo:
 
 | File | What it is |
 |---|---|
-| `.bashrc` | port of my `~/.zshrc`: PATH, aliases, oh-my-zsh git aliases, zoxide/vivid/bat if present, robbyrussell-style prompt |
-| `.bash_profile` | login bash → `.bashrc` |
+| `bashrc` | sourced from the machine's `~/.bashrc` (which stays untouched): port of my `~/.zshrc` with PATH, aliases, oh-my-zsh git aliases, zoxide/vivid/bat if present, robbyrussell-style prompt |
 | `.inputrc` | zsh-like completion (case-insensitive, Tab cycles, prefix history search) |
 | `.tmux.conf` | tmux as the window manager: windows = harpoon slots 1-9, panes = tiles, no plugins |
 | `cshrc.append` | optional: appended to the end of `~/.cshrc`, hands interactive csh shells to bash |
@@ -16,11 +15,24 @@ window manager (bash + tmux only). Neovim lives in its own repo:
 
 ```sh
 git clone https://github.com/UShouldRun/dotfiles ~/dotfiles
-for f in .bashrc .bash_profile .inputrc .tmux.conf; do
+```
+
+Add this one line at the end of `~/.bashrc` (don't replace the file):
+
+```sh
+[ -f ~/dotfiles/rhel/bashrc ] && . ~/dotfiles/rhel/bashrc
+```
+
+Link the two files that are only mine:
+
+```sh
+for f in .inputrc .tmux.conf; do
   [ -e ~/$f ] && mv ~/$f ~/$f.bak
   ln -s ~/dotfiles/rhel/$f ~/$f
 done
 ```
+
+`git pull` in `~/dotfiles` updates everything; nothing needs copying again.
 
 Getting bash without changing the login shell (csh stays the default):
 

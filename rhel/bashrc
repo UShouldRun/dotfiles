@@ -1,13 +1,9 @@
-# ~/.bashrc for a RHEL box where zsh isn't an option, ported from ~/.zshrc.
-# zsh/oh-my-zsh are not an option there, so this keeps the same PATH,
-# aliases and tools in bash, plus a robbyrussell-style prompt. Every tool is
-# guarded so a missing one never breaks the shell. WSL-only parts (Windows
-# PATH entries, wslview) are dropped.
-
-# RHEL's system defaults (umask, /etc/profile.d, bash-completion)
-if [ -f /etc/bashrc ]; then
-  . /etc/bashrc
-fi
+# Sourced from the end of the machine's own ~/.bashrc, which stays as it is:
+#   [ -f ~/dotfiles/rhel/bashrc ] && . ~/dotfiles/rhel/bashrc
+# A port of ~/.zshrc for a RHEL box where zsh isn't an option: the same
+# PATH, aliases and tools in bash, plus a robbyrussell-style prompt. Every
+# tool is guarded so a missing one never breaks the shell. /etc/bashrc is
+# not loaded here: the machine's ~/.bashrc already does that.
 
 # --- PATH ------------------------------------------------------------------
 # prepend a folder once, only if it exists
