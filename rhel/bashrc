@@ -132,15 +132,24 @@ if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init bash)"
 fi
 
+# ls colours: vivid's gruvbox-dark-soft-nobg, the same as on my other machines
+# (README, LICENSE, Makefile, *.md... get their own colours). Without vivid,
+# use the copy saved next to this file (`vivid generate ... > ls_colors`).
+_lc=""
+
 if command -v vivid >/dev/null 2>&1; then
   _lc="$(vivid generate gruvbox-dark-soft-nobg 2>/dev/null)"
-
-  if [ -n "$_lc" ]; then
-    export LS_COLORS="$_lc"
-  fi
-
-  unset _lc
 fi
+
+if [ -z "$_lc" ] && [ -f "${BASH_SOURCE[0]%/*}/ls_colors" ]; then
+  _lc="$(< "${BASH_SOURCE[0]%/*}/ls_colors")"
+fi
+
+if [ -n "$_lc" ]; then
+  export LS_COLORS="$_lc"
+fi
+
+unset _lc
 
 # --- prompt: oh-my-zsh robbyrussell ----------------------------------------
 #   ➜  vdi-setup git:(main) ✗
