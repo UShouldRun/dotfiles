@@ -192,3 +192,6 @@ PROMPT_COMMAND="_prompt${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 if ! command -v zoxide >/dev/null 2>&1 && [ -f "${BASH_SOURCE[0]%/*}/z.sh" ]; then
   . "${BASH_SOURCE[0]%/*}/z.sh"
 fi
+
+# clearcase SUB: the cc* / cleartool commands under one name (clearcase help)
+[ -f "${BASH_SOURCE[0]%/*}/clearcase.sh" ] && . "${BASH_SOURCE[0]%/*}/clearcase.sh"

@@ -10,6 +10,7 @@ window manager (bash + tmux only). Neovim lives in its own repo:
 | `.inputrc` | zsh-like completion (case-insensitive, Tab cycles, prefix history search) |
 | `.tmux.conf` | tmux as the window manager: windows = harpoon slots 1-9, panes = tiles, no plugins |
 | `.Xresources` | xterm like my Alacritty (colours, font), and sends Ctrl+1..8 to nvim; `xrdb -merge ~/.Xresources` |
+| `clearcase.sh` | sourced by `bashrc`: `clearcase SUB` runs the cc* / cleartool commands, `clearcase help` lists them |
 | `cshrc.append` | optional: appended to the end of `~/.cshrc`, hands interactive csh shells to bash |
 
 ## Setup
@@ -42,6 +43,13 @@ Getting bash without changing the login shell (csh stays the default):
   then tmux opens bash in every pane (`default-shell` in `.tmux.conf`).
 - **Fallback:** `cat ~/dotfiles/rhel/cshrc.append >> ~/.cshrc`. Undo by deleting
   that block.
+
+## ClearCase
+
+`clearcase` on its own (or `clearcase help`) lists every subcommand, grouped
+like `tmux-help`; Tab completes them. Arguments go through to the real
+command: `clearcase checkout f.c`, `clearcase scope ER TH`, `clearcase make
+raw_debug`, `clearcase deliver -o`. `ccd` is left as it is.
 
 ## tmux keys
 
